@@ -1,0 +1,134 @@
+{
+  "schema_version": 1,
+  "standard": "agent-node-board",
+  "name": "<Project> Persistent Node Board",
+  "updated_at": "YYYY-MM-DD",
+  "source": {
+    "entrypoints": [],
+    "graph_or_workflow_builders": [],
+    "conditional_logic": [],
+    "state_schema": [],
+    "tool_registries": [],
+    "runtime_trace_sources": []
+  },
+  "legend": {
+    "formal_node": "Framework-registered node or workflow block.",
+    "runtime_boundary": "Runtime behavior that affects path, state, or artifacts.",
+    "inner_workflow_step": "Meaningful step inside a node or boundary.",
+    "tool_data_skill": "Tool, provider, skill, data, cache, formatter, or artifact path.",
+    "decision_critical": "Can affect final judgement or user-facing decision.",
+    "display_only": "Affects presentation or export only."
+  },
+  "topology": {
+    "summary": "",
+    "is_parallel": null,
+    "mainline": [],
+    "loops": [],
+    "conditional_insertions": []
+  },
+  "nodes": [
+    {
+      "id": "example_node",
+      "label": "Example Node",
+      "node_layer": "formal_node",
+      "runtime_role": "mainline",
+      "risk_level": "normal",
+      "owner_file": "path/to/file.py",
+      "source_locations": [
+        {
+          "role": "owner function",
+          "file": "path/to/file.py",
+          "line": 1,
+          "reason": "Why this file matters."
+        }
+      ],
+      "state_contract": {
+        "reads": [],
+        "writes": [],
+        "mutates": [],
+        "messages": "none",
+        "memory": "none",
+        "artifacts": []
+      },
+      "inner_workflow": [
+        {
+          "id": "example_node.step_1",
+          "label": "Assemble prompt",
+          "kind": "inner_workflow_step",
+          "files": [],
+          "reads": [],
+          "writes": []
+        }
+      ],
+      "files": [],
+      "notes": ""
+    },
+    {
+      "id": "next_node",
+      "label": "Next Node",
+      "node_layer": "formal_node",
+      "runtime_role": "mainline",
+      "risk_level": "normal",
+      "owner_file": "path/to/next_file.py",
+      "source_locations": [
+        {
+          "role": "owner function",
+          "file": "path/to/next_file.py",
+          "line": 1,
+          "reason": "Why this file matters."
+        }
+      ],
+      "state_contract": {
+        "reads": [],
+        "writes": [],
+        "mutates": [],
+        "messages": "none",
+        "memory": "none",
+        "artifacts": []
+      },
+      "inner_workflow": [],
+      "files": [],
+      "notes": ""
+    }
+  ],
+  "edges": [
+    {
+      "from": "example_node",
+      "to": "next_node",
+      "type": "main",
+      "label": "next",
+      "condition": "",
+      "evidence": "source"
+    }
+  ],
+  "tool_data_skill_subgraphs": [
+    {
+      "id": "example_tool_path",
+      "name": "Example Tool Path",
+      "called_by_nodes": ["example_node"],
+      "path": [
+        "ToolNode",
+        "Tool Registry",
+        "Adapter",
+        "Provider",
+        "Standardizer",
+        "Formatter",
+        "State Artifact"
+      ],
+      "files": [],
+      "input_state_fields": [],
+      "output_state_fields": [],
+      "cache_behavior": "",
+      "fallback_behavior": "",
+      "risk_level": "display_only"
+    }
+  ],
+  "runtime_trace": {
+    "status": "not_started",
+    "quality": "none",
+    "schema_file": "workflow/runtime_trace_schema.json",
+    "trace_dirs": [],
+    "latest_validated_trace": null
+  },
+  "upgrade_impact_maps": []
+}

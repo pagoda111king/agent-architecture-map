@@ -1,0 +1,255 @@
+{
+  "schema_version": 1,
+  "standard": "agent-node-board",
+  "name": "LangGraph Research Assistant Persistent Node Board",
+  "updated_at": "2026-06-10",
+  "source": {
+    "entrypoints": ["src/api.py"],
+    "graph_or_workflow_builders": ["src/graph.py"],
+    "conditional_logic": ["src/graph.py:should_search"],
+    "state_schema": ["src/state.py"],
+    "tool_registries": ["src/tools/registry.py"],
+    "runtime_trace_sources": ["traces/"]
+  },
+  "legend": {
+    "formal_node": "Framework-registered node or workflow block.",
+    "runtime_boundary": "Runtime behavior that affects path, state, or artifacts.",
+    "inner_workflow_step": "Meaningful step inside a node or boundary.",
+    "tool_data_skill": "Tool, provider, skill, data, cache, formatter, or artifact path.",
+    "decision_critical": "Can affect final judgement or user-facing decision.",
+    "display_only": "Affects presentation or export only."
+  },
+  "topology": {
+    "summary": "Preflight validates input, then planner may call search tools before writer exports a report.",
+    "is_parallel": false,
+    "mainline": ["api_preflight", "planner", "writer", "export_report"],
+    "loops": ["planner -> search_tools -> planner"],
+    "conditional_insertions": []
+  },
+  "nodes": [
+    {
+      "id": "api_preflight",
+      "label": "API Preflight",
+      "node_layer": "runtime_boundary",
+      "runtime_role": "entry_validation",
+      "risk_level": "normal",
+      "owner_file": "src/api.py",
+      "source_locations": [
+        {
+          "role": "route handler",
+          "file": "src/api.py",
+          "line": 12,
+          "reason": "Validates question and creates initial graph state."
+        }
+      ],
+      "state_contract": {
+        "reads": ["request.question"],
+        "writes": ["question", "messages"],
+        "mutates": [],
+        "messages": "creates initial user message",
+        "memory": "none",
+        "artifacts": []
+      },
+      "inner_workflow": [],
+      "files": ["src/api.py"],
+      "notes": "Runtime boundary, not a LangGraph formal node."
+    },
+    {
+      "id": "planner",
+      "label": "Planner",
+      "node_layer": "formal_node",
+      "runtime_role": "mainline",
+      "risk_level": "decision_critical",
+      "owner_file": "src/graph.py",
+      "source_locations": [
+        {
+          "role": "add_node registration",
+          "file": "src/graph.py",
+          "line": 32,
+          "reason": "Registers planner node and conditional edge."
+        }
+      ],
+      "state_contract": {
+        "reads": ["question", "messages", "search_results"],
+        "writes": ["plan"],
+        "mutates": ["messages"],
+        "messages": "appends planner response",
+        "memory": "none",
+        "artifacts": []
+      },
+      "inner_workflow": [
+        {
+          "id": "planner.prompt",
+          "label": "Assemble planning prompt",
+          "kind": "inner_workflow_step",
+          "files": ["src/prompts.py"],
+          "reads": ["question", "search_results"],
+          "writes": []
+        },
+        {
+          "id": "planner.route",
+          "label": "Decide whether search is needed",
+          "kind": "inner_workflow_step",
+          "files": ["src/graph.py"],
+          "reads": ["plan"],
+          "writes": []
+        }
+      ],
+      "files": ["src/graph.py", "src/prompts.py"],
+      "notes": ""
+    },
+    {
+      "id": "search_tools",
+      "label": "Search Tools",
+      "node_layer": "formal_node",
+      "runtime_role": "tool_loop",
+      "risk_level": "decision_critical",
+      "owner_file": "src/tools/registry.py",
+      "source_locations": [
+        {
+          "role": "ToolNode registration",
+          "file": "src/graph.py",
+          "line": 35,
+          "reason": "Connects planner tool calls to search provider."
+        }
+      ],
+      "state_contract": {
+        "reads": ["messages", "question"],
+        "writes": ["search_results"],
+        "mutates": ["messages"],
+        "messages": "appends ToolMessage",
+        "memory": "none",
+        "artifacts": []
+      },
+      "inner_workflow": [],
+      "files": ["src/graph.py", "src/tools/registry.py", "src/tools/search.py"],
+      "notes": ""
+    },
+    {
+      "id": "writer",
+      "label": "Writer",
+      "node_layer": "formal_node",
+      "runtime_role": "mainline",
+      "risk_level": "normal",
+      "owner_file": "src/report.py",
+      "source_locations": [
+        {
+          "role": "writer node",
+          "file": "src/report.py",
+          "line": 8,
+          "reason": "Creates final markdown report from plan and evidence."
+        }
+      ],
+      "state_contract": {
+        "reads": ["question", "plan", "search_results"],
+        "writes": ["report_markdown"],
+        "mutates": [],
+        "messages": "none",
+        "memory": "none",
+        "artifacts": ["report_markdown"]
+      },
+      "inner_workflow": [],
+      "files": ["src/report.py"],
+      "notes": ""
+    },
+    {
+      "id": "export_report",
+      "label": "Export Report",
+      "node_layer": "runtime_boundary",
+      "runtime_role": "artifact_export",
+      "risk_level": "display_only",
+      "owner_file": "src/api.py",
+      "source_locations": [
+        {
+          "role": "route response",
+          "file": "src/api.py",
+          "line": 42,
+          "reason": "Saves markdown and returns artifact path."
+        }
+      ],
+      "state_contract": {
+        "reads": ["report_markdown"],
+        "writes": ["report_path", "trace_path"],
+        "mutates": [],
+        "messages": "none",
+        "memory": "none",
+        "artifacts": ["report_path", "trace_path"]
+      },
+      "inner_workflow": [],
+      "files": ["src/api.py"],
+      "notes": "Runtime boundary after graph execution."
+    }
+  ],
+  "edges": [
+    {
+      "from": "api_preflight",
+      "to": "planner",
+      "type": "main",
+      "label": "invoke graph",
+      "condition": "",
+      "evidence": "source"
+    },
+    {
+      "from": "planner",
+      "to": "search_tools",
+      "type": "conditional",
+      "label": "needs search",
+      "condition": "should_search(plan) == true",
+      "evidence": "source"
+    },
+    {
+      "from": "search_tools",
+      "to": "planner",
+      "type": "tool-return",
+      "label": "tool result",
+      "condition": "ToolMessage appended",
+      "evidence": "source"
+    },
+    {
+      "from": "planner",
+      "to": "writer",
+      "type": "conditional",
+      "label": "ready to write",
+      "condition": "should_search(plan) == false",
+      "evidence": "source"
+    },
+    {
+      "from": "writer",
+      "to": "export_report",
+      "type": "display",
+      "label": "export markdown",
+      "condition": "",
+      "evidence": "source"
+    }
+  ],
+  "tool_data_skill_subgraphs": [
+    {
+      "id": "search_subgraph",
+      "name": "Search Tool Path",
+      "called_by_nodes": ["search_tools"],
+      "path": [
+        "ToolNode",
+        "Tool Registry",
+        "Search Adapter",
+        "Search Provider",
+        "Result Standardizer",
+        "ToolMessage",
+        "search_results"
+      ],
+      "files": ["src/tools/registry.py", "src/tools/search.py"],
+      "input_state_fields": ["question", "messages"],
+      "output_state_fields": ["search_results", "messages"],
+      "cache_behavior": "none",
+      "fallback_behavior": "provider error becomes tool error message",
+      "risk_level": "decision_critical"
+    }
+  ],
+  "runtime_trace": {
+    "status": "example",
+    "quality": "simulated_path",
+    "schema_file": "workflow/runtime_trace_schema.json",
+    "trace_dirs": ["traces/"],
+    "latest_validated_trace": null
+  },
+  "upgrade_impact_maps": []
+}

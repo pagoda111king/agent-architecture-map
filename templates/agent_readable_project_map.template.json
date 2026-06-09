@@ -1,0 +1,98 @@
+{
+  "schema_version": 1,
+  "standard": "agent-node-board",
+  "updated_at": "YYYY-MM-DD",
+  "project": {
+    "name": "<Project>",
+    "description": "",
+    "primary_frameworks": [],
+    "repository": "",
+    "entry_summary": "",
+    "final_outputs": [],
+    "non_goals": []
+  },
+  "active_goal": {
+    "objective": "",
+    "human_value": "",
+    "agent_value": "",
+    "status": "started"
+  },
+  "read_order": [
+    {
+      "path": "PROJECT.md",
+      "why": "Current goal, scope, non-goals, and checkpoint index."
+    },
+    {
+      "path": "workflow/agent_readable_project_map.json",
+      "why": "Canonical agent-readable structure contract."
+    },
+    {
+      "path": "workflow/<project>_node_board.json",
+      "why": "Machine-readable nodes, edges, topology, source locations, state contracts, and subgraphs."
+    },
+    {
+      "path": "docs/<project>_persistent_node_board.md",
+      "why": "Human-readable persistent board."
+    },
+    {
+      "path": "runs/",
+      "why": "Latest checkpoints, validation notes, and trace records."
+    }
+  ],
+  "canonical_files": {
+    "source_of_truth_code": [],
+    "human_board": [],
+    "machine_board": [],
+    "runtime_traces": [],
+    "schemas": [],
+    "checkpoint_dir": "runs/"
+  },
+  "graph_contract": {
+    "topology_summary": "",
+    "formal_nodes": [],
+    "runtime_boundaries": [],
+    "inner_workflow_step_patterns": [],
+    "loop_types": [],
+    "conditional_edges": [],
+    "optional_insertions": []
+  },
+  "state_contract": {
+    "schema_files": [],
+    "critical_fields": [],
+    "message_fields": [],
+    "memory_fields": [],
+    "artifact_fields": []
+  },
+  "tool_data_skill_contract": {
+    "registries": [],
+    "providers": [],
+    "caches": [],
+    "formatters": [],
+    "decision_critical_subgraphs": [],
+    "display_only_subgraphs": []
+  },
+  "runtime_trace_contract": {
+    "trace_quality": "none",
+    "trace_dirs": [],
+    "latest_validated_trace": null,
+    "required_for_decision_path_changes": true
+  },
+  "upgrade_protocol": [
+    "Read the map before changing code.",
+    "Search for existing nodes, tools, state fields, and report sections.",
+    "Classify the change type.",
+    "Identify affected nodes, edges, files, state fields, subgraphs, and traces.",
+    "Implement the smallest precise change.",
+    "Validate with schema checks, tests, and runtime trace when possible.",
+    "Update the board, agent-readable map, docs, and runs checkpoint."
+  ],
+  "current_status": {
+    "graph_map": "not_started",
+    "source_sync": "not_started",
+    "source_locations": "not_started",
+    "tool_data_skill_subgraph": "not_started",
+    "runtime_trace": "not_started",
+    "upgrade_impact_map": "not_started",
+    "agent_readable_map": "started"
+  }
+}

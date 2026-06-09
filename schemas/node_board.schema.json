@@ -1,0 +1,89 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-node-board.dev/schemas/node_board.schema.json",
+  "title": "Agent Node Board Node Board",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "standard",
+    "name",
+    "updated_at",
+    "source",
+    "topology",
+    "nodes",
+    "edges",
+    "tool_data_skill_subgraphs",
+    "runtime_trace"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "standard": {
+      "type": "string",
+      "const": "agent-node-board"
+    },
+    "name": {"type": "string"},
+    "updated_at": {"type": "string"},
+    "source": {"type": "object"},
+    "topology": {"type": "object"},
+    "nodes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "node_layer",
+          "runtime_role",
+          "risk_level",
+          "owner_file",
+          "source_locations",
+          "state_contract",
+          "inner_workflow",
+          "files"
+        ],
+        "properties": {
+          "id": {"type": "string"},
+          "label": {"type": "string"},
+          "node_layer": {
+            "type": "string",
+            "enum": ["formal_node", "runtime_boundary", "inner_workflow_step"]
+          },
+          "runtime_role": {"type": "string"},
+          "risk_level": {"type": "string"},
+          "owner_file": {"type": "string"},
+          "source_locations": {"type": "array"},
+          "state_contract": {
+            "type": "object",
+            "required": ["reads", "writes", "mutates", "messages", "memory", "artifacts"]
+          },
+          "inner_workflow": {"type": "array"},
+          "files": {"type": "array"}
+        }
+      }
+    },
+    "edges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "type", "label", "condition", "evidence"],
+        "properties": {
+          "from": {"type": "string"},
+          "to": {"type": "string"},
+          "type": {
+            "type": "string",
+            "enum": ["main", "conditional", "loop", "tool", "tool-return", "optional", "runtime", "data", "display"]
+          },
+          "label": {"type": "string"},
+          "condition": {"type": "string"},
+          "evidence": {"type": "string"}
+        }
+      }
+    },
+    "tool_data_skill_subgraphs": {"type": "array"},
+    "runtime_trace": {"type": "object"},
+    "upgrade_impact_maps": {"type": "array"}
+  }
+}

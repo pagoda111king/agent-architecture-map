@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-node-board.dev/schemas/agent_readable_project_map.schema.json",
+  "title": "Agent Node Board Agent-Readable Project Map",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "standard",
+    "updated_at",
+    "project",
+    "read_order",
+    "canonical_files",
+    "graph_contract",
+    "state_contract",
+    "tool_data_skill_contract",
+    "runtime_trace_contract",
+    "upgrade_protocol",
+    "current_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "integer",
+      "const": 1
+    },
+    "standard": {
+      "type": "string",
+      "const": "agent-node-board"
+    },
+    "updated_at": {
+      "type": "string"
+    },
+    "project": {
+      "type": "object",
+      "required": ["name", "description", "primary_frameworks", "entry_summary", "final_outputs", "non_goals"],
+      "properties": {
+        "name": {"type": "string"},
+        "description": {"type": "string"},
+        "primary_frameworks": {"type": "array", "items": {"type": "string"}},
+        "repository": {"type": "string"},
+        "entry_summary": {"type": "string"},
+        "final_outputs": {"type": "array", "items": {"type": "string"}},
+        "non_goals": {"type": "array", "items": {"type": "string"}}
+      }
+    },
+    "read_order": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "why"],
+        "properties": {
+          "path": {"type": "string"},
+          "why": {"type": "string"}
+        }
+      }
+    },
+    "canonical_files": {"type": "object"},
+    "graph_contract": {"type": "object"},
+    "state_contract": {"type": "object"},
+    "tool_data_skill_contract": {"type": "object"},
+    "runtime_trace_contract": {"type": "object"},
+    "upgrade_protocol": {"type": "array", "items": {"type": "string"}},
+    "current_status": {"type": "object"}
+  }
+}

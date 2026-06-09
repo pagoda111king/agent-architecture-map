@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://agent-node-board.dev/schemas/runtime_trace.schema.json",
+  "title": "Agent Node Board Runtime Trace",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "standard",
+    "trace_quality",
+    "run_id",
+    "started_at",
+    "node_sequence",
+    "events"
+  ],
+  "properties": {
+    "schema_version": {"type": "integer", "const": 1},
+    "standard": {"type": "string", "const": "agent-node-board"},
+    "trace_quality": {
+      "type": "string",
+      "enum": ["node_events", "tool_events", "timings_only", "simulated_path", "none"]
+    },
+    "task_id": {"type": "string"},
+    "run_id": {"type": "string"},
+    "started_at": {"type": "string"},
+    "ended_at": {"type": "string"},
+    "selected_inputs": {"type": "object"},
+    "node_sequence": {"type": "array", "items": {"type": "string"}},
+    "edge_sequence": {"type": "array"},
+    "events": {"type": "array"},
+    "node_timings": {"type": "object"},
+    "state_update_keys": {"type": "array", "items": {"type": "string"}},
+    "tool_calls": {"type": "array"},
+    "artifact_paths": {"type": "array", "items": {"type": "string"}},
+    "errors": {"type": "array"}
+  }
+}

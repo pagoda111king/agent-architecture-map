@@ -1,0 +1,94 @@
+{
+  "schema_version": 1,
+  "standard": "agent-node-board",
+  "updated_at": "2026-06-10",
+  "project": {
+    "name": "LangGraph Research Assistant",
+    "description": "A small LangGraph-style assistant that plans, calls search tools, and writes a report.",
+    "primary_frameworks": ["LangGraph", "LangChain"],
+    "repository": "",
+    "entry_summary": "User submits a research question through an API route. The graph plans, runs tools, writes a report, and exports markdown.",
+    "final_outputs": ["markdown_report", "runtime_trace"],
+    "non_goals": ["browser automation", "multi-agent debate"]
+  },
+  "active_goal": {
+    "objective": "Map the minimal research graph.",
+    "human_value": "A developer can understand where planning, tool calls, and report writing happen.",
+    "agent_value": "A coding agent can avoid adding duplicate search or report nodes.",
+    "status": "validated"
+  },
+  "read_order": [
+    {
+      "path": "PROJECT.md",
+      "why": "Project goal and non-goals."
+    },
+    {
+      "path": "workflow/agent_readable_project_map.json",
+      "why": "Canonical structure contract."
+    },
+    {
+      "path": "workflow/research_assistant_node_board.json",
+      "why": "Nodes, edges, state contracts, and tool subgraphs."
+    },
+    {
+      "path": "runs/",
+      "why": "Checkpoints and validation notes."
+    }
+  ],
+  "canonical_files": {
+    "source_of_truth_code": ["src/graph.py", "src/tools/search.py", "src/report.py"],
+    "human_board": ["docs/research_assistant_node_board.md"],
+    "machine_board": ["workflow/research_assistant_node_board.json"],
+    "runtime_traces": ["traces/"],
+    "schemas": ["workflow/runtime_trace_schema.json"],
+    "checkpoint_dir": "runs/"
+  },
+  "graph_contract": {
+    "topology_summary": "API preflight -> planner -> search tool loop -> writer -> exporter.",
+    "formal_nodes": ["planner", "search_tools", "writer"],
+    "runtime_boundaries": ["api_preflight", "export_report"],
+    "inner_workflow_step_patterns": ["prompt assembly", "tool binding", "structured report validation"],
+    "loop_types": ["tool-return"],
+    "conditional_edges": ["planner.should_search"],
+    "optional_insertions": []
+  },
+  "state_contract": {
+    "schema_files": ["src/state.py"],
+    "critical_fields": ["question", "plan", "search_results", "report_markdown"],
+    "message_fields": ["messages"],
+    "memory_fields": [],
+    "artifact_fields": ["report_path", "trace_path"]
+  },
+  "tool_data_skill_contract": {
+    "registries": ["src/tools/registry.py"],
+    "providers": ["src/tools/search.py"],
+    "caches": [],
+    "formatters": ["src/report.py"],
+    "decision_critical_subgraphs": ["search_subgraph"],
+    "display_only_subgraphs": ["report_export_subgraph"]
+  },
+  "runtime_trace_contract": {
+    "trace_quality": "simulated_path",
+    "trace_dirs": ["traces/"],
+    "latest_validated_trace": null,
+    "required_for_decision_path_changes": true
+  },
+  "upgrade_protocol": [
+    "Read the map before changing code.",
+    "Search for existing nodes, tools, state fields, and report sections.",
+    "Classify the change type.",
+    "Identify affected nodes, edges, files, state fields, subgraphs, and traces.",
+    "Implement the smallest precise change.",
+    "Validate with schema checks, tests, and runtime trace when possible.",
+    "Update the board, agent-readable map, docs, and runs checkpoint."
+  ],
+  "current_status": {
+    "graph_map": "validated",
+    "source_sync": "example",
+    "source_locations": "example",
+    "tool_data_skill_subgraph": "validated",
+    "runtime_trace": "simulated_path",
+    "upgrade_impact_map": "not_started",
+    "agent_readable_map": "validated"
+  }
+}
