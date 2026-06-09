@@ -1,6 +1,6 @@
 # Hetu / TradingAgents-CN Case Study
 
-This is a real adoption example of Agent Node Board.
+This is a real adoption example of Agent Architecture Map.
 
 It is not the identity of the template. The template should stay useful for LangGraph, Dify, DeerFlow, coding-agent, and custom workflow projects.
 

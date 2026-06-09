@@ -70,7 +70,7 @@ Use this before implementing any new feature, tool, node, data source, or report
 
 ```text
 [ ] Update node board JSON.
-[ ] Update agent-readable map.
+[ ] Update architecture map.
 [ ] Update markdown docs or visual board data.
 [ ] Write runs checkpoint.
 [ ] Run schema validation.

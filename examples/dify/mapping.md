@@ -1,6 +1,6 @@
 # Dify Workflow Mapping Example
 
-Use Agent Node Board to map Dify projects by treating workflow blocks as Formal Nodes and deployment/runtime behavior as Runtime Boundaries.
+Use Agent Architecture Map to map Dify projects by treating workflow blocks as Formal Nodes and deployment/runtime behavior as Runtime Boundaries.
 
 ## Suggested Layers
 

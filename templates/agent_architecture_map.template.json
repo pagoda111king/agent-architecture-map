@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "standard": "agent-node-board",
+  "standard": "agent-architecture-map",
   "updated_at": "YYYY-MM-DD",
   "project": {
     "name": "<Project>",
@@ -23,8 +23,8 @@
       "why": "Current goal, scope, non-goals, and checkpoint index."
     },
     {
-      "path": "workflow/agent_readable_project_map.json",
-      "why": "Canonical agent-readable structure contract."
+      "path": "workflow/agent_architecture_map.json",
+      "why": "Canonical architecture map contract for humans and coding agents."
     },
     {
       "path": "workflow/<project>_node_board.json",
@@ -84,7 +84,7 @@
     "Identify affected nodes, edges, files, state fields, subgraphs, and traces.",
     "Implement the smallest precise change.",
     "Validate with schema checks, tests, and runtime trace when possible.",
-    "Update the board, agent-readable map, docs, and runs checkpoint."
+    "Update the board, architecture map, docs, and runs checkpoint."
   ],
   "current_status": {
     "graph_map": "not_started",
@@ -93,6 +93,6 @@
     "tool_data_skill_subgraph": "not_started",
     "runtime_trace": "not_started",
     "upgrade_impact_map": "not_started",
-    "agent_readable_map": "started"
+    "agent_architecture_map": "started"
   }
 }

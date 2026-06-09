@@ -1,4 +1,4 @@
-# Apply Agent Node Board To Your Project
+# Apply Agent Architecture Map To Your Project
 
 This guide keeps the first adoption small.
 
@@ -42,16 +42,18 @@ rg --files
 Copy:
 
 ```text
-templates/agent_readable_project_map.template.json
+templates/agent_architecture_map.template.json
 ```
 
 to:
 
 ```text
-workflow/agent_readable_project_map.json
+workflow/agent_architecture_map.json
 ```
 
 Fill only the fields you know. Mark gaps as `not_started` or `unknown`.
+
+Compatibility note: if your project already uses `agent_readable_project_map.json`, you can keep that filename. Record the canonical path in the map and migrate later only if it helps.
 
 ## 4. Create The Node Board
 
@@ -121,7 +123,7 @@ Run:
 
 ```bash
 python3 scripts/validate_board.py \
-  --map workflow/agent_readable_project_map.json \
+  --map workflow/agent_architecture_map.json \
   --board workflow/<project>_node_board.json
 ```
 

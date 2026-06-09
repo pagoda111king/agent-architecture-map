@@ -91,7 +91,7 @@ Use this checklist when mapping an Agent / LLM / workflow project for the first 
 ## Minimum First Board
 
 ```text
-[ ] agent_readable_project_map.json created.
+[ ] agent_architecture_map.json created.
 [ ] <project>_node_board.json created.
 [ ] One markdown board or visual board exists.
 [ ] One checkpoint exists in runs/.

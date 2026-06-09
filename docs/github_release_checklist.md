@@ -1,15 +1,15 @@
 # GitHub Release Checklist
 
-Use this when publishing Agent Node Board as an open template project.
+Use this when publishing Agent Architecture Map as an open template project.
 
 ## Repository
 
 ```text
 Recommended repo name:
-agent-node-board
+agent-architecture-map
 
 Recommended description:
-A template for mapping, tracing, and safely upgrading Agent / LLM / workflow systems.
+A template for mapping, tracing, and safely upgrading Agent / LLM workflow architecture.
 
 Recommended visibility:
 public
@@ -46,14 +46,14 @@ claude-code
 ## Local Commands
 
 ```bash
-cd agent-node-board-standard
+cd agent-architecture-map
 python3 scripts/validate_board.py \
-  --map examples/langgraph/agent_readable_project_map.example.json \
+  --map examples/langgraph/agent_architecture_map.example.json \
   --board examples/langgraph/node_board.example.json
 
 git init
 git add .
-git commit -m "Initial Agent Node Board template"
+git commit -m "Initial Agent Architecture Map template"
 ```
 
 ## GitHub Commands
@@ -61,19 +61,23 @@ git commit -m "Initial Agent Node Board template"
 Only run these after confirming the repo name and GitHub authentication:
 
 ```bash
-gh repo create agent-node-board \
+gh repo create agent-architecture-map \
   --public \
-  --description "A template for mapping, tracing, and safely upgrading Agent / LLM / workflow systems." \
+  --description "A template for mapping, tracing, and safely upgrading Agent / LLM workflow architecture." \
   --source . \
   --remote origin \
   --push
 
-gh repo edit agent-node-board \
+gh repo edit agent-architecture-map \
   --add-topic agent \
   --add-topic llm \
   --add-topic langgraph \
   --add-topic dify \
   --add-topic workflow \
+  --add-topic agents \
+  --add-topic architecture \
   --add-topic ai-agents \
-  --add-topic developer-tools
+  --add-topic developer-tools \
+  --add-topic codex \
+  --add-topic claude-code
 ```

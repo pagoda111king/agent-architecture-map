@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agent-node-board.dev/schemas/runtime_trace.schema.json",
-  "title": "Agent Node Board Runtime Trace",
+  "$id": "https://agent-architecture-map.dev/schemas/runtime_trace.schema.json",
+  "title": "Agent Architecture Map Runtime Trace",
   "type": "object",
   "required": [
     "schema_version",
@@ -14,7 +14,7 @@
   ],
   "properties": {
     "schema_version": {"type": "integer", "const": 1},
-    "standard": {"type": "string", "const": "agent-node-board"},
+    "standard": {"type": "string", "const": "agent-architecture-map"},
     "trace_quality": {
       "type": "string",
       "enum": ["node_events", "tool_events", "timings_only", "simulated_path", "none"]

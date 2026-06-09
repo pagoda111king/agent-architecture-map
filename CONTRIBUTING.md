@@ -1,6 +1,6 @@
 # Contributing
 
-Thanks for improving Agent Node Board.
+Thanks for improving Agent Architecture Map.
 
 ## Good Contributions
 
@@ -16,7 +16,7 @@ docs that help coding agents avoid duplicate architecture work
 
 ## Keep It Practical
 
-Agent Node Board should stay lightweight. Prefer small, reusable contracts over heavy process.
+Agent Architecture Map should stay lightweight. Prefer small, reusable contracts over heavy process.
 
 Before opening a pull request:
 

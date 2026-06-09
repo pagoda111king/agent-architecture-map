@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "standard": "agent-node-board",
+  "standard": "agent-architecture-map",
   "name": "<Project> Persistent Node Board",
   "updated_at": "YYYY-MM-DD",
   "source": {

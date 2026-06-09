@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://agent-node-board.dev/schemas/agent_readable_project_map.schema.json",
-  "title": "Agent Node Board Agent-Readable Project Map",
+  "$id": "https://agent-architecture-map.dev/schemas/agent_architecture_map.schema.json",
+  "title": "Agent Architecture Map",
   "type": "object",
   "required": [
     "schema_version",
@@ -24,7 +24,7 @@
     },
     "standard": {
       "type": "string",
-      "const": "agent-node-board"
+      "const": "agent-architecture-map"
     },
     "updated_at": {
       "type": "string"

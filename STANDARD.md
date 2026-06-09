@@ -1,6 +1,6 @@
-# Agent Node Board Standard v1
+# Agent Architecture Map Standard v1
 
-This document defines the minimum architecture contract for an Agent Node Board.
+This document defines the minimum architecture contract for an Agent Architecture Map.
 
 The standard is designed for two readers:
 
@@ -14,7 +14,7 @@ coding agents
 
 ## 1. Node Model
 
-Do not treat "node" as only a framework term. Agent Node Board uses three node layers.
+Do not treat "node" as only a framework term. Agent Architecture Map uses three node layers.
 
 ### Formal Node
 
@@ -297,7 +297,7 @@ Recommended project files:
 
 ```text
 PROJECT.md
-workflow/agent_readable_project_map.json
+workflow/agent_architecture_map.json
 workflow/<project>_node_board.json
 workflow/runtime_trace_schema.json
 docs/<project>_persistent_node_board.md
@@ -313,15 +313,15 @@ workflow/upgrade_impact_map.json
 workflow/generated_graph_snapshot.json
 ```
 
-If your project uses different paths, record them in `agent_readable_project_map.json`.
+If your project uses different paths, record them in `agent_architecture_map.json`.
 
 ## 9. Completion Criteria
 
-A project has successfully adopted Agent Node Board when:
+A project has successfully adopted Agent Architecture Map when:
 
 ```text
 humans can understand the main system path from the board
-coding agents can recover the structure from the agent-readable map
+coding agents can recover the structure from the architecture map
 new features are checked against existing nodes before implementation
 state reads and writes are explicit
 tools and data providers are mapped beyond their surface names

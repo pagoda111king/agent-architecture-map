@@ -1,6 +1,6 @@
 # Concepts
 
-Agent Node Board exists because Agent systems rarely fit into one diagram type.
+Agent Architecture Map exists because Agent systems rarely fit into one diagram type.
 
 The same project may contain a formal graph, API preflight logic, hidden runtime setup, tool loops, provider fallbacks, report exporters, and trace files. The board makes those layers explicit.
 

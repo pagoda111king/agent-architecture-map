@@ -1,6 +1,8 @@
-# Agent Node Board
+# Agent Architecture Map
 
-Agent Node Board is an open template for mapping, understanding, designing, and upgrading Agent / LLM / workflow systems.
+Map, trace, and safely upgrade Agent / LLM workflow architecture.
+
+Agent Architecture Map is an open template for understanding, documenting, and evolving complex agent systems before humans or coding agents change the code.
 
 It turns a complex codebase into a durable architecture map:
 
@@ -32,7 +34,7 @@ Runtime-only behavior is missed because it is not a formal graph node.
 Upgrades touch decision-critical paths without a clear impact map.
 ```
 
-Agent Node Board gives every project a shared map that both people and coding agents can read before they modify the system.
+Agent Architecture Map gives every project a shared architecture map that both people and coding agents can read before they modify the system.
 
 ## Who It Is For
 
@@ -95,13 +97,13 @@ See [docs/concepts.md](docs/concepts.md) for the full model.
 2. Read [STANDARD.md](STANDARD.md) to understand the mapping contract.
 3. Start with [checklists/project_intake_checklist.md](checklists/project_intake_checklist.md).
 4. Create your first map from:
-   - [templates/agent_readable_project_map.template.json](templates/agent_readable_project_map.template.json)
+   - [templates/agent_architecture_map.template.json](templates/agent_architecture_map.template.json)
    - [templates/node_board.template.json](templates/node_board.template.json)
 5. Validate the JSON:
 
 ```bash
 python3 scripts/validate_board.py \
-  --map workflow/agent_readable_project_map.json \
+  --map workflow/agent_architecture_map.json \
   --board workflow/<project>_node_board.json
 ```
 
@@ -114,7 +116,7 @@ python3 scripts/validate_board.py \
 your-project/
 ├── PROJECT.md
 ├── workflow/
-│   ├── agent_readable_project_map.json
+│   ├── agent_architecture_map.json
 │   ├── <project>_node_board.json
 │   └── runtime_trace_schema.json
 ├── node-board/
@@ -170,7 +172,7 @@ Before editing code, an agent should read:
 
 ```text
 1. PROJECT.md
-2. workflow/agent_readable_project_map.json
+2. workflow/agent_architecture_map.json
 3. workflow/<project>_node_board.json
 4. the latest runs/ checkpoint
 5. the files listed by affected nodes
@@ -208,18 +210,24 @@ Map runtime boundaries and inner workflow steps. Many coding agents, API workers
 
 Detailed enough for another person or coding agent to answer: "Where should this change go, what state does it touch, and what could it break?"
 
-### What is the best repo name?
+### Why this name?
 
-Recommended GitHub repo name:
+The name is intentionally literal:
 
 ```text
-agent-node-board
+Agent
+  The target system type.
+
+Architecture
+  Broader than graph or node. It includes tools, state, runtime boundaries, providers, traces, and reports.
+
+Map
+  The thing this template creates: a shared structure map for humans and coding agents.
 ```
-
-Recommended description:
+Recommended GitHub description:
 
 ```text
-A template for mapping, tracing, and safely upgrading Agent / LLM / workflow systems.
+A template for mapping, tracing, and safely upgrading Agent / LLM workflow architecture.
 ```
 
 Recommended topics:

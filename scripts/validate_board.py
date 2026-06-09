@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lightweight validator for Agent Node Board JSON files.
+"""Lightweight validator for Agent Architecture Map JSON files.
 
 The script intentionally avoids third-party dependencies so it can run in a
 fresh clone. It validates the most important contract rules and catches common
@@ -66,15 +66,15 @@ def validate_map(project_map: dict) -> None:
             "upgrade_protocol",
             "current_status",
         ],
-        "agent-readable map",
+        "architecture map",
     )
 
     if project_map["schema_version"] != 1:
-        fail("agent-readable map schema_version must be 1")
-    if project_map["standard"] != "agent-node-board":
-        fail("agent-readable map standard must be agent-node-board")
+        fail("architecture map schema_version must be 1")
+    if project_map["standard"] != "agent-architecture-map":
+        fail("architecture map standard must be agent-architecture-map")
     if not isinstance(project_map["read_order"], list) or not project_map["read_order"]:
-        fail("agent-readable map read_order must be a non-empty list")
+        fail("architecture map read_order must be a non-empty list")
 
     require(
         project_map["project"],
@@ -107,8 +107,8 @@ def validate_board(board: dict) -> None:
 
     if board["schema_version"] != 1:
         fail("node board schema_version must be 1")
-    if board["standard"] != "agent-node-board":
-        fail("node board standard must be agent-node-board")
+    if board["standard"] != "agent-architecture-map":
+        fail("node board standard must be agent-architecture-map")
     if not isinstance(board["nodes"], list) or not board["nodes"]:
         fail("node board must contain at least one node")
 
@@ -165,8 +165,8 @@ def fail(message: str) -> None:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Validate Agent Node Board JSON files.")
-    parser.add_argument("--map", dest="map_path", type=Path, required=True, help="Path to agent_readable_project_map.json")
+    parser = argparse.ArgumentParser(description="Validate Agent Architecture Map JSON files.")
+    parser.add_argument("--map", dest="map_path", type=Path, required=True, help="Path to agent_architecture_map.json")
     parser.add_argument("--board", dest="board_path", type=Path, required=True, help="Path to node board JSON")
     args = parser.parse_args()
 
@@ -176,7 +176,7 @@ def main() -> int:
     validate_map(project_map)
     validate_board(board)
 
-    print("Agent Node Board validation passed.")
+    print("Agent Architecture Map validation passed.")
     return 0
 
 

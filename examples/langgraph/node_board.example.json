@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "standard": "agent-node-board",
+  "standard": "agent-architecture-map",
   "name": "LangGraph Research Assistant Persistent Node Board",
   "updated_at": "2026-06-10",
   "source": {
